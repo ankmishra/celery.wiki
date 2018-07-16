@@ -1,8 +1,8 @@
 # Plateiq Documantation
-  In the plateiq Project we are we made image orc model how use human AI via Mechanical Turk
+  In the plateiq Project we made image ocr which uses human AI via Mechanical Turk
 
 ## Dependencies
-   here i am showing some important dependencies.
+   Here i am showing some important dependencies.
    1. **Python = 3.5.0**
    2. **django=2.0.6**
    3. **djangorestframework=3.8.2**
@@ -45,4 +45,32 @@
   23. **heroku config:set MTURK_HOST_URL=  #set Mturk host url testing or Production**
   24. **heroku buildpacks:add https://github.com/heroku/heroku-buildpack-google-chrome.git**
   25. **heroku buildpacks:add https://github.com/heroku/heroku-buildpack-chromedriver.git**
+  26. **heroku addons:create rediscloud**
   
+ ## Logical Explanation
+   Basic idea of the project is that we have collection of images which is store in Aws S3 bucket and we have csv file which have datail of url of the image,goldtext and invoiceid. then to save csv data in model we use a custom management command parse_csv.
+ ### Logic of parse_csv management command  
+  In the custom command we pass the file_name by argument ***--parse_csv** and then handle the file and read the 
+   csv file by Dictreader and save the data by column in Image Model.  
+ **python manage.py parse_csv --csv_file File_name**  
+ After saving the detail in Image Model we create Hit for Images by using Create_Hits management command.
+  ### Logic of create_hits management command  
+  to create a hit we need three models HitSettings for,Hits and Images. here we have two argument, first 
+ **image_limit** that tell how many images we have to use and second is **label** that gives the instance of HitSettings and from Hitsetting we get the some variables like no_of_confirmation,Title,no_of_image_in_hit.
+then after we start iteratet the no_of_images and in every iteration we first we make a group of image which have number goldtext if they exist then set value of no_of_confirmtion to 1 other wise it will remain as initial then after we create a instance of Hits model which generated with Hitsetting and pass these value on boto create_hit function and after response we change the status of image from unprocessed to processing , save the Hitid in our Hits model and with Hit model.Here we also set the Boto rest Notification for get notification when some event occurs like AnswerSubmit.   
+ ### **python manage.py create_hits --label=somevalue --image_limit=limit**  
+ if we want to check and manage our hits, go by the link **http://Domain_name/review_turkers/** and login as snadbox hit or production hit. you also see the Hit on Mturk Worker side 
+## Answer Submission 
+ When a answer is submitted by a worker on worker Mturk then a AnswerSubmission event occurs and we got a request from Mturk on the url which is set on rest_Notification at create hit time.  
+In the Request we get AssignmentId,HitId. we use the assignmentId to get WorkerId of worker who submit the answer then we first check the worker object is exist for the workerid,if exist the left it otherwise create a new column in worker with workerId after save answer the  in TurkedText Model with orctext,hit_id with hits instance Im_file with image Instance  
+
+## Admin page configuration  
+ For Admin interface we are using django jet,to implement jet in djago we install django-jet and add jet and jet-Dashboard in settings app.for admin we made a custom admin page which is dashboard.py and give a reference this in a variable of settings variable JET_INDEX_DASHBOARD.in admin interface we have option to
+start celery and stop celery. 
+### Celery Configurations 
+  here we  are using Celery with Redis .we use celery as a scheduler to create hit in some periodic time.to initially we get a folder taskapp in the plateiq-farm form cookie-cutter.in taskapp we created a file task.py in which we write the function to call the create hit command. for scheduling we import the task.py in settings and set a celery_beat settings like what is the periodic time, function for scheduling.we also need to add celery command in ProcFile and give a name of command like create_hit.  
+to run celery we have two options 
+1. we can run from heroku cli by scaling up the celery dynos  
+**heroku ps:scale create_hit=1**
+and for stop use **heroku ps:scale create_hit=0**
+2. from Django Admin Interface we have options for starting and stoping celery which is implemented by using Heroku3 api of heroku written in python. at here we created two views written in dashboard_module_view.py which call the starting dynos function by heroku api that start the celery and as like for stop celery. 
