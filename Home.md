@@ -63,7 +63,10 @@ then after we start iteratet the no_of_images and in every iteration we first we
 ## Answer Submission 
  When a answer is submitted by a worker on worker Mturk then a AnswerSubmission event occurs and we got a request from Mturk on the url which is set on rest_Notification at create hit time.  
 In the Request we get AssignmentId,HitId. we use the assignmentId to get WorkerId of worker who submit the answer then we first check the worker object is exist for the workerid,if exist the left it otherwise create a new column in worker with workerId after save answer the  in TurkedText Model with orctext,hit_id with hits instance Im_file with image Instance  
-
+### Gold_text consequence  
+if the answer of image have goldtext then we check that worker answer is matched with goldtext or not.if matched then save answer as confirmed text ,make the image processing to processed and update the response count and worker accuracy and approved the answer.if not match then make image unprocessed and update the worker accuracy.   
+### Last answer submission 
+when the last answer submitted the we check the number of distinct workers associated with hitid in Turkedtext model if the value greater than or equal to no_of_confirmation and turkedtext model contain a ocrtext more than or equal to 75% from distinct worker exits for a worker id then save ocrtext in confirmed text and make image processed and after iteration update the response count and worker accuracy and no consequence follow this then at last iteration make image unproceessed
 ## Admin page configuration  
  For Admin interface we are using django jet,to implement jet in djago we install django-jet and add jet and jet-Dashboard in settings app.for admin we made a custom admin page which is dashboard.py and give a reference this in a variable of settings variable JET_INDEX_DASHBOARD.in admin interface we have option to
 start celery and stop celery. 
