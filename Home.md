@@ -46,7 +46,13 @@
   24. **heroku buildpacks:add https://github.com/heroku/heroku-buildpack-google-chrome.git**
   25. **heroku buildpacks:add https://github.com/heroku/heroku-buildpack-chromedriver.git**
   26. **heroku addons:create rediscloud**
-  
+  27. **git push heroku master**
+  28. **heroku run python manage.py migrate**
+  29. **heroku run python manage.py createsuperuse**
+  30. **heroku run python manage.py collectstatic --no-input**
+  31. **heroku run python manage.py check --deploy**
+  32. **heroku open**
+
  ## Logical Explanation
    Basic idea of the project is that we have collection of images which is store in Aws S3 bucket and we have csv file which have datail of url of the image,goldtext and invoiceid. then to save csv data in model we use a custom management command parse_csv.
  ### Logic of parse_csv management command  
