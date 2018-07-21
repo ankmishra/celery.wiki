@@ -78,6 +78,9 @@ when the last answer submitted the we check the number of distinct workers assoc
  For Admin interface we are using django jet,to implement jet in djago we install django-jet and add jet and jet-Dashboard in settings app.for admin we made a custom admin page which is dashboard.py and give a reference this in a variable of settings variable JET_INDEX_DASHBOARD.in admin interface we have option to
 start celery and stop celery. 
 ### Celery Configurations 
+ **Run on local Local**  
+    To run celery on local you have to run this command **celery -A  plateiq_farm worker -l info -B** in teh root directory  and to stop ctrl+enter    
+**Run on Production**  
   here we  are using Celery with Redis .we use celery as a scheduler to create hit in some periodic time.to initially we get a folder taskapp in the plateiq-farm form cookie-cutter.in taskapp we created a file task.py in which we write the function to call the create hit command. for scheduling we import the task.py in settings and set a celery_beat settings like what is the periodic time, function for scheduling.we also need to add celery command in ProcFile and give a name of command like create_hit.  
 to run celery we have two options 
 1. we can run from heroku cli by scaling up the celery dynos  
