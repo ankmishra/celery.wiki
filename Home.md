@@ -38,7 +38,7 @@
   15. **heroku config:set DJANGO_AWS_ACCESS_KEY_ID=  # Assign with AWS_ACCESS_KEY_ID**
   16. **heroku config:set DJANGO_AWS_SECRET_ACCESS_KEY=  # Assign with AWS_SECRET_ACCESS_KEY**
   17. **heroku config:set DJANGO_AWS_STORAGE_BUCKET_NAME=  # Assign with AWS_STORAGE_BUCKET_NAME**
-  18. **heroku config:set CURRENT_DOMAIN_URL=https://plateiq-farm.herokuapp.com  #change the default value**
+  18. **heroku config:set CURRENT_DOMAIN_URL=# Assign with Domain Name https://plateiq-farm.herokuapp.com  #change the default value**
   19. **heroku config:set MTURK_REST_NOTIFICATION_URL = https://plateiq- 
      farm.herokuapp.com/external_hit/workersubmit  #change the default value**   
   20. **heroku authorizations:create -d "getting started token"**
