@@ -19,7 +19,7 @@
 
 ## Production Deployment 
   To deploy On Heroku run there command on Heroku CLI. if you have some extra app on heroku then add -a  app_name in last of command after 1st command.
-  1. **heroku create --buildpack https://github.com/heroku/heroku-buildpack-python**
+  1. **heroku create <App_Name> --buildpack https://github.com/heroku/heroku-buildpack-python**
   2. **heroku addons:create heroku-postgresql:hobby-dev**
   3. **heroku pg:backups schedule --at '02:00 America/Los_Angeles' DATABASE_URL**
   4. **heroku pg:promote DATABASE_URL**
